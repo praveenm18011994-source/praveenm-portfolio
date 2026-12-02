@@ -220,7 +220,7 @@ section{position:relative}
 .pcard .play{position:absolute;left:50%;top:38%;z-index:2;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:var(--accent);color:#1b100a;display:grid;place-items:center;font-size:22px;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 .pcard:hover .play{transform:scale(1)}
 .pcard .meta{position:relative;padding:18px 20px 20px;background:#24150c;border-top:1px solid var(--line)}
-.pcard .genre{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(244,230,208,.14);backdrop-filter:blur(6px);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream)}
+.pcard .genre,.pp-m .genre{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(244,230,208,.14);backdrop-filter:blur(6px);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream)}
 .pcard h3{font-size:22px;line-height:1.1;margin-top:12px;color:#fff6ea}
 .pcard .frames{display:flex;justify-content:space-between;margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
 .pcard .sprocket{position:absolute;top:0;bottom:0;width:14px;z-index:2;background:repeating-linear-gradient(180deg,transparent 0 10px,rgba(23,13,8,.85) 10px 18px);opacity:0;transition:opacity .4s}
@@ -268,6 +268,30 @@ section{position:relative}
 .director .dsay{position:absolute;z-index:2;right:calc(100% + 6px);top:14%;background:var(--cream);color:#2a1a10;font-family:var(--hand);font-weight:700;font-size:22px;padding:8px 14px;border-radius:14px 14px 4px 14px;white-space:nowrap;box-shadow:0 12px 26px rgba(0,0,0,.4)}
 
 /* lightbox */
+.pcard .gtags{display:flex;flex-wrap:wrap;gap:6px}
+.pp{position:fixed;inset:0;z-index:138;background:#120a06;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+.pp.open{visibility:visible;opacity:1}
+.pp-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;color:var(--muted);background:rgba(18,10,6,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.pp-bar .rec{color:var(--cream)}
+.pp .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font-size:20px;color:var(--cream)}
+.pp .x:hover{background:var(--accent);color:#1b100a}
+.pp-in{max-width:1320px;margin:0 auto;padding:6vh 4vw 12vh}
+.pp-head h2{font-size:clamp(40px,5.4vw,84px);line-height:1;margin:14px 0 10px;color:#fff6ea}
+.pp-sub{font-size:20px;color:var(--accent)}
+.pp-d{max-width:760px;margin-top:16px;font-size:17px;line-height:1.6;color:var(--muted)}
+.pp-sec{margin-top:7vh}
+.pp-sec h4{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.pp-sec h4 span{color:var(--accent)}
+.pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;margin-top:22px}
+.pp-tile{display:block;width:100%;text-align:left;border-radius:16px;overflow:hidden;background:#24150c;border:1px solid var(--line);transition:transform .35s,border-color .35s;cursor:pointer}
+.pp-tile:hover{transform:translateY(-6px);border-color:var(--accent)}
+.pp-cv{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0d0704}
+.pp-cv img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .8s}
+.pp-tile:hover .pp-cv img{transform:scale(1.06)}
+.pp-pl{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#1b100a;display:grid;place-items:center;font-size:15px}
+.pp-m{padding:14px 16px 16px}
+.pp-m h5{font-size:18px;line-height:1.2;margin:10px 0 6px;color:#fff6ea}
+.pp-n{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .lb{position:fixed;inset:0;z-index:140;background:#0d0704;display:grid;grid-template-rows:auto 1fr auto;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
 .lb.open{visibility:visible;opacity:1}
 .lb .bar{display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;color:var(--muted);border-bottom:1px solid var(--line)}
@@ -574,7 +598,7 @@ html.no-gsap .monologue .w{opacity:1}
 <section id="projects" data-scene="04">
   <div class="proj-head">
     <div><div class="eyebrow mono">Scene 04 · The screening room</div><h2 class="reveal">Now showing:<br>selected work.</h2></div>
-    <p class="hand" style="max-width:300px">43 projects from my portfolio. Pick a genre, then click any poster ↓</p>
+    <p class="hand" style="max-width:300px">15 projects, every piece inside. Click a poster to open the project ↓</p>
   </div>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
@@ -705,6 +729,13 @@ html.no-gsap .monologue .w{opacity:1}
 
 <div class="buddy" id="buddy"><img src="img/face.webp" alt="Praveen"></div>
 <div class="bsay" id="bsay"></div>
+<div class="pp" id="pp" role="dialog" aria-modal="true" aria-label="Project">
+  <div class="pp-bar mono"><span class="rec"><i></i>Project</span><button class="x" id="ppX" aria-label="Close project" data-cur="CLOSE">✕</button></div>
+  <div class="pp-in">
+    <div class="pp-head"><span class="eyebrow mono" id="ppEy"></span><h2 id="ppT"></h2><p class="pp-sub" id="ppSub"></p><p class="pp-d" id="ppD"></p></div>
+    <div id="ppS"></div>
+  </div>
+</div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project viewer">
   <div class="bar mono"><span class="rec"><i></i>Now screening · <span id="lbCount">01/06</span></span><button class="x" id="lbX" aria-label="Close" data-cur="CLOSE">✕</button></div>
   <div class="body">
@@ -716,7 +747,7 @@ html.no-gsap .monologue .w{opacity:1}
       <dl class="role" id="lbRole"></dl>
       <a class="btn solid" id="lbCS" href="#" style="margin-top:20px;display:none;align-self:flex-start" data-cur="OPEN">Open interactive case study →</a>
       <a class="btn solid" id="lbYT" href="#" target="_blank" rel="noopener" style="margin-top:20px;display:none;align-self:flex-start" data-cur="OPEN">Watch playlist on YouTube ↗</a>
-      <div class="jump"><button id="lbPrevP">← Prev film</button><button id="lbNextP">Next film →</button></div>
+      <div class="jump"><button id="lbPrevP">← Prev piece</button><button id="lbNextP">Next piece →</button></div>
     </div>
   </div>
   <div class="strip2" id="lbStrip"></div>
@@ -902,62 +933,69 @@ html.no-gsap .monologue .w{opacity:1}
     if (p.frames.length) p.frames.forEach(function(f){ p.media.push({ img: f.src, cap: f.cap }); });
     if (!p.media.length) p.media.push({ img: p.cover, cap: '' });
   });
-  var grid = $('#grid'), filters = $('#filters');
-  var genres = ['All'].concat(PROJECTS.map(function(p){ return p.genre; }).filter(function(g, i, a){ return a.indexOf(g) === i; }));
-  genres.forEach(function(g, i){
-    var b = document.createElement('button'); if (!i) b.className = 'on';
-    var n = g === 'All' ? PROJECTS.length : PROJECTS.filter(function(p){ return p.genre === g; }).length;
-    b.innerHTML = g + '<sup>' + n + '</sup>'; b.dataset.g = g; filters.appendChild(b);
-  });
-  PROJECTS.forEach(function(p, i){
-    var parts = p.title.split(' — ');
-    var c = document.createElement('button'); c.className = 'pcard'; var FIT = []; c.dataset.open = p.id; c.dataset.g = p.genre;
-    c.dataset.cur = p.video ? 'PLAY' : (p.playlist ? 'WATCH' : 'VIEW');
-    var count = p.video ? 'Video' : (p.playlist ? 'YouTube playlist' : (p.frames.length + (p.frames.length === 1 ? ' frame' : ' frames')));
+  var GROUPS = [{"id": "bitekind", "name": "Bitekind", "sub": "Healthy snacks, made happy", "kind": "Concept brand", "year": 2026, "cover": "img/groups/bitekind.webp", "desc": "A concept brand I built end to end for a range of healthy roasted snacks: the identity and BITY the mascot, six snack pouches, an online store and an ordering app, the \"Snack Happy\" campaign with social carousels, and a teaser reel and brand film.", "sections": [["Branding", ["p22"]], ["Packaging", ["p23"]], ["Website & app", ["p24", "p25"]], ["Campaign & social", ["p26", "p28", "p29", "p30"]], ["Reels & film", ["p35", "p27"]]]}, {"id": "slim-scoop", "name": "Slim Scoop", "sub": "Full flavour. Light scoop.", "kind": "Concept brand", "year": 2026, "cover": "img/groups/slim-scoop.webp", "desc": "A low-calorie ice cream brand I took from a blank page to the freezer shelf, then online: identity, Sana the brand character, packaging and retail, a complete online store, LinkedIn carousels and reels.", "sections": [["Branding", ["p20"]], ["Website", ["p21"]], ["Social", ["p32", "p33"]], ["Reels", ["p38", "p39"]]]}, {"id": "ampcus", "name": "Ampcus Cyber", "sub": "ComplyX product family and social", "kind": "Client work", "year": 2026, "cover": "img/groups/ampcus.webp", "desc": "Work for Ampcus Cyber: the ComplyX platform identity and its product logos (GRACE, Mirror and Wizard), a series of cybersecurity carousels for LinkedIn, and AI-generated explainer videos.", "sections": [["Branding", ["p5", "p6", "p7", "p8"]], ["Social", ["p3"]], ["Video", ["p4"]]]}, {"id": "green-bean", "name": "The Green Bean Coffee Co.", "sub": "A café born at sunrise", "kind": "Brand", "year": 2026, "cover": "img/groups/green-bean.webp", "desc": "A nature-inspired café brand: logo and identity across stationery, signage, cups and packaging, a LinkedIn brand-story carousel, an AI video ad and a logo reveal reel.", "sections": [["Branding", ["p0"]], ["Social", ["p31"]], ["Video & reels", ["p1", "p36"]]]}, {"id": "clip-clean", "name": "Clip & Clean", "sub": "A friendly dog-grooming brand", "kind": "Brand", "year": null, "cover": "img/groups/clip-clean.webp", "desc": "Brand identity built around a friendly dog mascot, tested on mugs, caps and a van, plus a reel that shows the whole brand in 10 seconds.", "sections": [["Branding", ["p9"]], ["Reels", ["p37"]]]}, {"id": "sn-city", "name": "SN City", "sub": "Serene. Seamless. Secure.", "kind": "Client work", "year": 2020, "cover": "img/groups/sn-city.webp", "desc": "A township in Kolar - Bangarpet: the logo and brand guidelines, a series of street billboards for every amenity, and a hardcover catalog.", "sections": [["Branding", ["p14"]], ["Print", ["p17", "p18"]]]}, {"id": "scoop-haven", "name": "Scoop Haven", "sub": "Scoop. Indulge. Repeat.", "kind": "AI video", "year": 2026, "cover": "img/groups/scoop-haven.webp", "desc": "An AI-generated ad for an ice cream parlour, and a reel showing how I made it: I write the story, lock the look and direct the AI.", "sections": [["Video & reels", ["p2", "p40"]]]}, {"id": "innoviti", "name": "Innoviti", "sections": [["Social", ["p19"]]]}, {"id": "elevate", "name": "Elevate 2.0", "sections": [["Branding", ["p13"]]]}, {"id": "sanmarga", "name": "Sanmarga Shelters", "sections": [["Branding", ["p15"]]]}, {"id": "kvk", "name": "KVK Flower Decorations", "sections": [["Branding", ["p16"]]]}, {"id": "sai-benaka", "name": "Sai Benaka's", "sections": [["Packaging", ["p10"]]]}, {"id": "reviwell", "name": "Reviwell", "sections": [["Packaging", ["p11"]]]}, {"id": "prakruthi", "name": "Prakruthi", "sections": [["Print", ["p12"]]]}, {"id": "personal", "name": "Praveen M", "sub": "My personal brand", "kind": "Personal brand", "year": 2026, "cover": "img/groups/personal.webp", "desc": "How I present myself: a portfolio reel with my 3D character, a montage of my work, and posts from my Instagram design profile.", "sections": [["Reels", ["p42", "p41"]], ["Social", ["p34"]]]}];
+  var IDX = {}; PROJECTS.forEach(function(p, i){ IDX[p.id] = i; });
+  var grid = $('#grid'), filters = $('#filters'); filters.style.display = 'none';
+  var curList = null, curPos = 0, pp = $('#pp');
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  GROUPS.forEach(function(g, gi){
+    g.ids = []; g.sections.forEach(function(sct){ g.ids = g.ids.concat(sct[1]); });
+    var first = PROJECTS[IDX[g.ids[0]]], n = g.ids.length, one = n === 1;
+    if (one){ var parts = first.title.split(' — '); g.sub = g.sub || parts[1] || ''; g.year = g.year || first.year; g.cover = g.cover || first.cover; }
+    var tags = []; g.sections.forEach(function(sct){ if (tags.indexOf(sct[0]) < 0) tags.push(sct[0]); });
+    var c = document.createElement('button'); c.className = 'pcard'; c.dataset.group = g.id; c.dataset.g = first.genre;
+    c.dataset.cur = one ? (first.video ? 'PLAY' : 'VIEW') : 'OPEN';
     c.innerHTML = '<span class="sprocket l"></span><span class="sprocket r"></span>' +
-      '<div class="cover' + (FIT.indexOf(p.id) > -1 ? ' fit' : '') + '"><img loading="lazy" src="' + W(p.cover) + '" alt="' + p.title.replace(/"/g, '&quot;') + '" style="object-position:' + (p.pos || '50% 50%') + '"></div>' +
-      '<span class="play">' + (p.video || p.playlist ? '▶' : '◉') + '</span>' +
-      '<div class="meta"><span class="genre">' + p.genre + '</span><h3>' + parts[0] + '</h3>' +
-      (parts[1] ? '<p style="font-size:14px;margin-top:4px;color:var(--muted)">' + parts[1] + '</p>' : '') +
-      '<div class="frames"><span>Reel ' + ('0' + (i + 1)).slice(-2) + (p.year ? ' · ' + p.year : '') + '</span><span>' + count + '</span></div></div>';
+      '<div class="cover"><img loading="lazy" src="' + W(g.cover) + '" alt="' + esc(g.name) + '"></div>' +
+      '<span class="play">' + (one ? (first.video || first.playlist ? '▶' : '◉') : '↗') + '</span>' +
+      '<div class="meta"><div class="gtags">' + tags.map(function(t){ return '<span class="genre">' + esc(t) + '</span>'; }).join('') + '</div><h3>' + esc(g.name) + '</h3>' +
+      (g.sub ? '<p style="font-size:14px;margin-top:4px;color:var(--muted)">' + esc(g.sub) + '</p>' : '') +
+      '<div class="frames"><span>' + (g.kind ? esc(g.kind) : 'Project ' + ('0' + (gi + 1)).slice(-2)) + (g.year ? ' · ' + g.year : '') + '</span><span>' + n + (one ? ' piece' : ' pieces') + '</span></div></div>';
     grid.appendChild(c);
-    if (p.feature){
-      c.classList.add('wide','feat'); c.dataset.cur = 'OPEN';
-      var SS = 'projects/slim-scoop/assets/';
-      c.querySelector('.cover').outerHTML = '<div class="cover ss" aria-hidden="true">' +
-        '<svg class="ss-drip" viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#EA5D37" d="M0,0H1440V190C1390,200 1380,250 1340,250C1300,250 1300,180 1250,180C1200,180 1190,230 1140,230C1090,230 1100,150 1040,150C980,150 990,280 930,280C870,280 880,190 820,190C760,190 760,220 700,220C640,220 650,160 590,160C530,160 540,260 480,260C420,260 430,175 370,175C310,175 300,215 250,215C200,215 200,145 150,145C100,145 100,230 50,230C20,230 10,205 0,200Z"/><path fill="#1F4D3A" d="M0,0H1440V120C1400,130 1390,175 1350,175C1310,175 1300,105 1250,105C1200,105 1200,150 1150,150C1100,150 1090,85 1040,85C990,85 990,190 940,190C890,190 890,115 840,115C790,115 780,145 730,145C680,145 690,95 640,95C590,95 590,180 540,180C490,180 490,105 440,105C390,105 390,135 340,135C290,135 290,80 240,80C190,80 180,165 130,165C80,165 80,105 30,105C15,105 5,112 0,115Z"/></svg>' +
-        '<div class="ss-copy"><span class="ss-new">★ New · Interactive case study</span><img class="ss-mk" src="' + SS + 'logo-mark.webp" alt=""><img class="ss-logo" src="' + SS + 'logo-wordmark.webp" alt=""><span class="ss-cta">Open the story →</span></div>' +
-        '<div class="ss-deck"><img src="' + SS + 'social-six.webp" alt=""><img src="' + SS + 'pack-cocoa-tub.webp" alt=""><img src="' + SS + 'social-indulgence.webp" alt=""></div>' +
-        '<div class="ss-sana"><img class="a" src="' + SS + 'sana-recommend.webp" alt=""><img class="b" src="' + SS + 'sana-excited-reveal.webp" alt=""></div>' +
-        '<span class="ss-bub">Psst… come see my brand! 🍦</span></div>';
-      c.querySelector('.frames span:last-child').textContent = 'Case study + film';
-    }
   });
   var cards = $$('.pcard');
   gsap.from(cards, { y: 70, opacity: 0, duration: .9, stagger: .05, ease: 'power3.out', scrollTrigger: { trigger: grid, start: 'top 85%' } });
   var dimg = $('#dimg'), dsay = $('#dsay'); dimg.dataset.pose = 's_present';
   cards.forEach(function(c){
-    var p = PROJECTS.filter(function(x){ return x.id === c.dataset.open; })[0];
     if (!touch){
       gsap.set(c, { transformPerspective: 1200 });
       var rx = gsap.quickTo(c, 'rotationX', { duration: .5 }), ry = gsap.quickTo(c, 'rotationY', { duration: .5 });
       c.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 10); rx(-((e.clientY - r.top) / r.height - .5) * 8); });
       c.addEventListener('pointerleave', function(){ rx(0); ry(0); });
     }
-    c.addEventListener('mouseenter', function(){ swap(dimg, POSE[p.genre] || 's_present'); pop(dsay, LINE[p.genre] || 'Nice pick!'); });
+    c.addEventListener('mouseenter', function(){ swap(dimg, POSE[c.dataset.g] || 's_present'); pop(dsay, LINE[c.dataset.g] || 'Nice pick!'); });
+    c.addEventListener('click', function(){
+      var g = GROUPS.filter(function(x){ return x.id === c.dataset.group; })[0];
+      if (g.ids.length === 1){ curList = g.ids; openPiece(0); } else openGroup(g);
+    });
   });
-  filters.addEventListener('click', function(e){
-    var b = e.target.closest('button'); if (!b) return;
-    $$('#filters button').forEach(function(x){ x.classList.toggle('on', x === b); });
-    var g = b.dataset.g, show = cards.filter(function(c){ return g === 'All' || c.dataset.g === g; });
-    gsap.to(cards, { opacity: 0, y: 20, duration: .18, onComplete: function(){
-      cards.forEach(function(c){ c.style.display = show.indexOf(c) > -1 ? '' : 'none'; });
-      gsap.fromTo(show, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .45, stagger: .05, ease: 'back.out(1.5)' });
-      ScrollTrigger.refresh();
-    }});
-    pop(dsay, g === 'All' ? 'The full lineup!' : g + ', nice pick.');
-    if (POSE[g]) swap(dimg, POSE[g]);
-  });
+  function openGroup(g){
+    curList = g.ids;
+    $('#ppEy').textContent = (g.kind || 'Project') + (g.year ? ' · ' + g.year : '') + ' · ' + g.ids.length + ' pieces';
+    $('#ppT').textContent = g.name; $('#ppSub').textContent = g.sub || ''; $('#ppD').textContent = g.desc || '';
+    var html = '', k = 0;
+    g.sections.forEach(function(sct, si){
+      html += '<section class="pp-sec"><h4 class="mono"><span>' + ('0' + (si + 1)).slice(-2) + '</span>' + esc(sct[0]) + '</h4><div class="pp-grid">';
+      sct[1].forEach(function(id){
+        var p = PROJECTS[IDX[id]], parts = p.title.split(' — '), what = p.video ? 'Video' : (p.playlist ? 'YouTube playlist' : (p.frames.length + (p.frames.length === 1 ? ' image' : ' images')));
+        html += '<button class="pp-tile" data-piece="' + k + '" data-cur="' + (p.video ? 'PLAY' : 'VIEW') + '"><div class="pp-cv"><img loading="lazy" src="' + W(p.poster || (p.frames[0] && p.frames[0].src) || p.cover) + '" alt=""><span class="pp-pl">' + (p.video || p.playlist ? '▶' : '◉') + '</span></div>' +
+          '<div class="pp-m"><span class="genre">' + esc(p.genre) + '</span><h5>' + esc(parts[1] || parts[0]) + '</h5><span class="pp-n mono">' + what + '</span></div></button>';
+        k++;
+      });
+      html += '</div></section>';
+    });
+    $('#ppS').innerHTML = html;
+    pp.scrollTop = 0; pp.classList.add('open'); document.body.style.overflow = 'hidden'; $('#ppX').focus();
+    gsap.fromTo('#pp .pp-head > *', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .05, ease: 'power3.out' });
+    gsap.fromTo('#pp .pp-tile', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .04, delay: .1, ease: 'power3.out' });
+    pop(dsay, g.name + ', great pick!');
+  }
+  function closeGroup(){ pp.classList.remove('open'); document.body.style.overflow = ''; curList = null; }
+  $('#ppS').addEventListener('click', function(e){ var t = e.target.closest('[data-piece]'); if (t) openPiece(+t.dataset.piece); });
+  $('#ppX').addEventListener('click', closeGroup);
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && pp.classList.contains('open') && !lb.classList.contains('open') && !zv.classList.contains('open')) closeGroup(); });
+  function openPiece(pos){ var n = curList.length; curPos = (pos + n) % n; openP(IDX[curList[curPos]]); }
+  function stepP(d){ if (curList) openPiece(curPos + d); else openP(curP + d); }
 
   // ---- lightbox ----
   var lb = $('#lb'), screen = $('#lbScreen'), strip2 = $('#lbStrip'), curP = 0, curF = 0, lastFocus;
@@ -981,7 +1019,7 @@ html.no-gsap .monologue .w{opacity:1}
   }
   function openP(i, f){
     curP = (i + PROJECTS.length) % PROJECTS.length; var p = PROJECTS[curP];
-    $('#lbCount').textContent = ('0' + (curP + 1)).slice(-2) + '/' + PROJECTS.length;
+    $('#lbCount').textContent = curList ? ('0' + (curPos + 1)).slice(-2) + '/' + ('0' + curList.length).slice(-2) : ('0' + (curP + 1)).slice(-2) + '/' + PROJECTS.length;
     $('#lbGenre').textContent = p.genre; $('#lbTitle').textContent = p.title; $('#lbDesc').textContent = p.desc;
     $('#lbTags').innerHTML = '';
     var role = [['Category', p.genre]]; if (p.year) role.push(['Year', p.year]);
@@ -1046,16 +1084,16 @@ html.no-gsap .monologue .w{opacity:1}
     if (e.key === 'Escape') closeZ(); if (e.key === 'ArrowRight'){ zIdx++; showZ(); } if (e.key === 'ArrowLeft'){ zIdx--; showZ(); }
   }, true);
   screen.addEventListener('click', function(e){ if (e.target.closest('[data-z]')) openZ(curF); });
-  function closeLb(){ var v = screen.querySelector('video'); if (v) v.pause(); lb.classList.remove('open'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  function closeLb(){ var v = screen.querySelector('video'); if (v) v.pause(); lb.classList.remove('open'); document.body.style.overflow = pp.classList.contains('open') ? 'hidden' : ''; if (!pp.classList.contains('open')) curList = null; if (lastFocus) lastFocus.focus(); }
   document.addEventListener('click', function(e){
     var o = e.target.closest && e.target.closest('[data-open]'); if (!o) return;
-    var i = PROJECTS.map(function(p){ return p.id; }).indexOf(o.dataset.open); if (i > -1){ e.preventDefault(); openP(i); }
+    var i = PROJECTS.map(function(p){ return p.id; }).indexOf(o.dataset.open); if (i > -1){ e.preventDefault(); curList = null; openP(i); }
   });
   $('#lbX').addEventListener('click', closeLb);
   $('#lbP').addEventListener('click', function(){ showFrame(curF - 1); });
   $('#lbN').addEventListener('click', function(){ showFrame(curF + 1); });
-  $('#lbPrevP').addEventListener('click', function(){ openP(curP - 1); });
-  $('#lbNextP').addEventListener('click', function(){ openP(curP + 1); });
+  $('#lbPrevP').addEventListener('click', function(){ stepP(-1); });
+  $('#lbNextP').addEventListener('click', function(){ stepP(1); });
   addEventListener('keydown', function(e){
     if (!lb.classList.contains('open')) return;
     if (e.key === 'Escape') closeLb();
