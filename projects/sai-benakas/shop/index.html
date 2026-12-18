@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sai Benaka's — Homestyle Breakfast Mixes (Concept Store)</title>
+<meta name="description" content="Concept online store for Sai Benaka's homestyle South Indian breakfast mixes. Brand, packaging and website design by Praveen M.">
+<link rel="icon" href="../assets/logo/15_favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0E5132;--g2:#0a3d26;--y:#F5B12E;--c:#FFF8EC;--c2:#F6EBD7;--o:#EE6232;--ink:#1f2a22;--mu:#5d6b62;--line:#e8dcc4;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--c);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:Lora,Georgia,serif;color:var(--g);line-height:1.1}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--o)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,background .2s,box-shadow .2s}
+.btn.pri{background:var(--g);color:#fff}.btn.pri:hover{background:var(--g2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(14,81,50,.25)}
+.btn.sec{border:2px solid var(--g);color:var(--g)}.btn.sec:hover{background:var(--g);color:#fff}
+.btn.sun{background:var(--y);color:var(--g)}.btn.sun:hover{transform:translateY(-2px)}
+/* concept bar */
+.concept{background:var(--ink);color:#f3ead8;font-size:12.5px;text-align:center;padding:7px 12px}
+.concept b{color:var(--y)}
+.announce{background:var(--g);color:#fff;font-size:13.5px;text-align:center;padding:9px 12px;font-weight:500}
+.announce span{color:var(--y);font-weight:700}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,248,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.nav .logo img{height:58px;width:auto}
+.nav ul{display:flex;gap:34px;list-style:none;font-weight:600;font-size:14.5px}
+.nav ul a{position:relative;padding:6px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--y);transform:scaleX(0);transition:transform .25s}
+.nav ul a:hover::after{transform:scaleX(1)}
+.cartbtn{position:relative;display:flex;align-items:center;gap:10px;background:var(--g);color:#fff;padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px}
+.cartbtn .n{background:var(--y);color:var(--g);min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:700;padding:0 6px}
+.cartbtn.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.12)}}
+.menu{display:none}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:70px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,80px);margin:16px 0 20px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--o)}
+.hero p.lead{font-size:18px;color:var(--mu);max-width:520px}
+.hero .ctas{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.hero .facts div{font-size:13px;color:var(--mu)}.hero .facts b{display:block;font-family:Lora;font-size:26px;color:var(--g)}
+.stage{position:relative;aspect-ratio:1/1;display:grid;place-items:center}
+.sunbg{position:absolute;width:86%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#ffd57a 0,var(--y) 55%,#eaa11e 100%);box-shadow:0 0 0 22px rgba(245,177,46,.18),0 0 0 50px rgba(245,177,46,.08)}
+.rays{position:absolute;inset:0;animation:spin 60s linear infinite}
+.rays i{position:absolute;left:50%;top:50%;width:16px;height:60px;margin:-30px 0 0 -8px;border-radius:8px;background:var(--y);opacity:.6}
+@keyframes spin{to{transform:rotate(360deg)}}
+.benny{position:relative;width:74%;filter:drop-shadow(0 24px 30px rgba(14,81,50,.25));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.bubble{position:absolute;top:8%;right:0;background:#fff;color:var(--g);font-family:Lora;font-weight:700;font-size:17px;padding:12px 18px;border-radius:18px 18px 18px 4px;box-shadow:0 10px 30px rgba(0,0,0,.1);max-width:230px}
+/* strip */
+.strip{background:var(--g);color:#fff;overflow:hidden;padding:16px 0}
+.strip .track{display:flex;gap:56px;white-space:nowrap;animation:marq 28s linear infinite;font-weight:600;font-size:15px}
+.strip .track span::before{content:"☀";color:var(--y);margin-right:14px}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:100px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.sh h2{font-size:clamp(34px,4vw,52px);margin-top:10px}
+.sh p{color:var(--mu);max-width:440px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14px;background:#fff;transition:.2s}
+.chip.on,.chip:hover{background:var(--g);border-color:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+@media (max-width:1180px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;position:relative}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(14,81,50,.12)}
+.card .ph{position:relative;aspect-ratio:1;background:var(--c2);cursor:pointer;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.05)}
+.card .tag{position:absolute;top:14px;left:14px;background:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:6px 12px;color:var(--g);display:flex;gap:6px;align-items:center}
+.card .tag i{width:10px;height:10px;border-radius:50%;background:var(--fc)}
+.card .qv{position:absolute;bottom:14px;left:50%;transform:translate(-50%,10px);opacity:0;background:var(--g);color:#fff;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;transition:.25s}
+.card:hover .qv{opacity:1;transform:translate(-50%,0)}
+.card .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1;border-top:5px solid var(--fc)}
+.card h3{font-size:22px}
+.card .ds{font-size:14px;color:var(--mu)}
+.card .meta{display:flex;gap:14px;font-size:13px;color:var(--mu);margin-top:2px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px}
+.price{font-family:Lora;font-weight:700;font-size:24px;color:var(--g)}
+.price small{font-family:Montserrat;font-size:12px;color:var(--mu);font-weight:500}
+.add{background:var(--y);color:var(--g);font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;transition:.2s}
+.add:hover{background:var(--g);color:#fff}
+.add.done{background:var(--g);color:#fff}
+/* box builder */
+.box{background:var(--g);color:#fff;border-radius:34px;padding:60px;display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center;position:relative;overflow:hidden}
+.box h2{color:#fff;font-size:clamp(34px,4vw,50px);margin:12px 0 16px}
+.box p{color:#cfe0d5}
+.box .eyebrow{color:var(--y)}
+.slots{display:flex;gap:14px;margin:28px 0}
+.slot{flex:1;aspect-ratio:1;border:2px dashed rgba(255,255,255,.35);border-radius:18px;display:grid;place-items:center;font-size:13px;color:#a9c4b4;overflow:hidden;position:relative;background:rgba(255,255,255,.04)}
+.slot img{width:100%;height:100%;object-fit:cover}
+.slot button{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--g);font-weight:700;font-size:14px}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pickh{color:#fff;font-family:Lora;font-size:20px;font-weight:600;margin-bottom:14px}
+.pick{background:#fff;border-radius:16px;padding:10px;color:var(--g);text-align:center;font-size:14px;font-weight:600;transition:.2s;border:3px solid transparent}
+.pick img{border-radius:10px;margin-bottom:8px;aspect-ratio:1;object-fit:cover}
+.pick:hover{transform:translateY(-4px);border-color:var(--y)}
+.boxtotal{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.boxtotal .p{font-family:Lora;font-size:30px;font-weight:700}
+.boxtotal s{color:#a9c4b4;font-size:16px;margin-left:6px}
+.pickb{display:grid;place-items:center;background:rgba(255,255,255,.06);border-radius:16px}
+.pickb img{width:78%}
+/* range */
+.range img{width:100%;border-radius:28px}
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px}
+.how b{font-family:Lora;font-size:56px;color:var(--y);line-height:1}
+.how h3{font-size:24px;margin:16px 0 8px}
+.how p{color:var(--mu);font-size:15px}
+/* benny tips */
+.tips{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center;background:#fff;border-radius:34px;padding:50px;border:1px solid var(--line)}
+.tips .who{position:relative;display:grid;place-items:center;background:var(--c2);border-radius:26px;aspect-ratio:1}
+.tips .who img{position:absolute;left:7%;top:7%;width:86%;height:86%;object-fit:contain;transition:opacity .3s}
+.tips h2{font-size:clamp(30px,3.4vw,44px);margin:10px 0 18px}
+.tipq{font-family:Lora;font-size:26px;color:var(--g);line-height:1.35;min-height:72px}
+.tipf{color:var(--o);font-weight:600;margin-top:10px}
+.tipnav{display:flex;gap:10px;margin-top:26px}
+.tipnav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--g);color:var(--g);font-size:18px}
+.tipnav button:hover{background:var(--g);color:#fff}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.story .mark{background:var(--g);border-radius:34px;aspect-ratio:1;display:grid;place-items:center}
+.story .mark img{width:58%}
+.story h2{font-size:clamp(34px,4vw,50px);margin:12px 0 20px}
+.story p{color:var(--mu);margin-bottom:16px}
+.story ul{list-style:none;display:grid;gap:14px;margin-top:24px}
+.story li{display:flex;gap:14px;align-items:flex-start}
+.story li i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--g)}
+/* footer */
+footer{background:var(--g);color:#d8e6dc;padding:70px 0 30px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer img{height:120px;width:auto;margin-bottom:16px}
+footer h4{color:#fff;font-size:18px;margin-bottom:14px}
+footer li{list-style:none;margin:8px 0;font-size:14px}
+footer .base{border-top:1px solid rgba(255,255,255,.15);margin-top:50px;padding-top:24px;font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .base a{color:var(--y)}
+/* drawer & modal */
+.scrim{position:fixed;inset:0;background:rgba(20,30,24,.5);opacity:0;visibility:hidden;transition:.3s;z-index:60}
+.scrim.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--c);z-index:70;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:26px}
+.x{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px}
+.free{padding:16px 24px;font-size:13.5px;border-bottom:1px solid var(--line)}
+.bar{height:8px;background:#eadfc7;border-radius:4px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .4s}
+.items{flex:1;overflow:auto;padding:10px 24px}
+.it{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.it img{border-radius:12px;aspect-ratio:1;object-fit:cover}
+.it h4{font-size:17px}.it small{color:var(--mu);font-size:12.5px}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid var(--line);font-weight:700}
+.empty{text-align:center;padding:50px 10px;color:var(--mu)}
+.empty img{width:140px;margin:0 auto 14px}
+.df{padding:20px 24px 26px;border-top:1px solid var(--line);background:#fff}
+.sum{display:flex;justify-content:space-between;margin-bottom:6px;font-size:14px}
+.sum.t{font-family:Lora;font-size:22px;font-weight:700;color:var(--g);margin:10px 0 16px}
+.df .btn{width:100%;justify-content:center}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:.25s}
+.modal.on{visibility:visible;opacity:1}
+.mbox{background:var(--c);border-radius:28px;width:min(1000px,100%);max-height:92vh;overflow:auto;position:relative;transform:translateY(20px);transition:.3s}
+.modal.on .mbox{transform:none}
+.mbox .x{position:absolute;top:16px;right:16px;z-index:2}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.gal{background:var(--c2);padding:20px}
+.gal .main{border-radius:18px;aspect-ratio:1;object-fit:cover;width:100%}
+.thumbs{display:flex;gap:10px;margin-top:12px}
+.thumbs img{width:70px;height:70px;border-radius:10px;object-fit:cover;cursor:pointer;border:3px solid transparent;opacity:.7}
+.thumbs img.on{border-color:var(--g);opacity:1}
+.info{padding:40px 36px}
+.info h2{font-size:40px;margin:8px 0 6px}
+.info .ds{color:var(--mu);margin-bottom:18px}
+.steps{list-style:none;counter-reset:s;margin:18px 0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;font-size:14.5px}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.tipbox{background:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:14px;border:1px solid var(--line)}
+.tipbox img{width:52px}
+.buy{display:flex;gap:12px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.packs{display:flex;gap:10px;margin:16px 0 0}
+.packs button{padding:10px 16px;border-radius:12px;border:2px solid var(--line);font-weight:600;font-size:13.5px;background:#fff}
+.packs button.on{border-color:var(--g);background:#eef4ef}
+.ingr{font-size:13px;color:var(--mu);margin-top:18px}
+/* checkout */
+.co{padding:40px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px}
+.co h2{font-size:34px;margin-bottom:6px}
+.co form{display:grid;gap:14px;margin-top:20px}
+.co label{font-size:13px;font-weight:600;display:grid;gap:6px}
+.co input,.co textarea{font:inherit;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+.co input:focus,.co textarea:focus{outline:2px solid var(--y);border-color:var(--y)}
+.co .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pay label{border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;align-items:center;gap:8px;background:#fff;cursor:pointer}
+.err{color:#b3261e;font-size:12.5px;font-weight:600;min-height:1em}
+.osum{background:#fff;border-radius:20px;padding:24px;border:1px solid var(--line);align-self:start}
+.osum .it{grid-template-columns:56px 1fr auto;padding:10px 0}
+.done{padding:60px 40px;text-align:center}
+.done img{width:180px;margin:0 auto 10px}
+.done h2{font-size:40px;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);visibility:hidden;background:var(--g);color:#fff;padding:14px 22px;border-radius:999px;font-weight:600;font-size:14px;z-index:90;transition:transform .35s;display:flex;gap:10px;align-items:center;white-space:nowrap;max-width:92vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:900px){
+ .nav ul{display:none}.nav .logo img{height:38px}
+ .hero .wrap,.box,.tips,.story,.pd,.co{grid-template-columns:1fr}
+ .hero{padding-top:40px}
+ .box{padding:34px 22px}.picks{gap:8px}.pick{font-size:12px;padding:6px}
+ .how{grid-template-columns:1fr}
+ footer .cols{grid-template-columns:1fr 1fr}
+ section{padding:70px 0}
+ .tips{padding:28px}.info{padding:28px 22px}.co{padding:26px 20px}
+ .boxbenny{width:110px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card h3{font-size:18px}.card .bd{padding:14px}.card .meta,.card .ds{display:none}.card .row{flex-direction:column;align-items:stretch;gap:10px;padding-top:10px}.card .price{font-size:20px}.card .add{padding:10px;font-size:13px;text-align:center}.card .tag{top:8px;left:8px;font-size:11px;padding:4px 9px}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept store.</b> A portfolio project by Praveen M. Prices are illustrative and no real orders are placed.</div>
+<div class="announce">Free delivery on orders above <span>₹499</span> · Build a breakfast box of 3 and save <span>10%</span></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="Sai Benaka's home"><img src="../assets/logo/07_horizontal_fullcolour.svg" alt="Sai Benaka's — Homestyle Breakfast Mixes"></a>
+  <ul><li><a href="#shop">Shop</a></li><li><a href="#box">Breakfast box</a></li><li><a href="#how">How it works</a></li><li><a href="#story">Our story</a></li></ul>
+  <button class="cartbtn" id="cartBtn" aria-label="Open cart">Cart <span class="n" id="cartN">0</span></button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow">Homestyle breakfast mixes</span>
+   <h1>Breakfast, the <em>homestyle</em> way.</h1>
+   <p class="lead">Five South Indian breakfast mixes that taste like home. Just add water, and a hot plate of upma, idli, dosa, pongal or kesari is ready in minutes.</p>
+   <div class="ctas"><a class="btn pri" href="#shop">Shop the range →</a><a class="btn sec" href="#box">Build a breakfast box</a></div>
+   <div class="facts"><div><b>5–20 min</b>Ready to serve</div><div><b>5</b>Homestyle mixes</div><div><b>200 g</b>Serves 4</div></div>
+  </div>
+  <div class="stage">
+   <div class="sunbg"></div>
+   <div class="rays" id="rays"></div>
+   <img class="benny" src="../assets/mascot/hero.webp" alt="Benny, the Sai Benaka's home cook, holding a bowl of upma">
+   <div class="bubble" id="bubble">Namaskara! Breakfast is ready.</div>
+  </div>
+ </div>
+</section>
+
+<div class="strip"><div class="track" id="track"></div></div>
+
+<section id="shop">
+ <div class="wrap">
+  <div class="sh reveal">
+   <div><span class="eyebrow">The range</span><h2>Pick your morning</h2></div>
+   <div class="chips" id="chips"><button class="chip on" data-f="all">All</button><button class="chip" data-f="savoury">Savoury</button><button class="chip" data-f="sweet">Sweet</button><button class="chip" data-f="quick">Under 10 min</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section id="box" style="padding-top:0">
+ <div class="wrap">
+  <div class="box reveal">
+   <div>
+    <span class="eyebrow">Breakfast box</span>
+    <h2>Mix any three. Save 10%.</h2>
+    <p>A different breakfast every morning of the week. Tap a mix to add it to your box.</p>
+    <div class="slots" id="slots"></div>
+    <div class="boxtotal"><div class="p" id="boxP">₹0</div><button class="btn sun" id="boxAdd">Add box to cart</button></div>
+    <div class="err" id="boxErr" style="color:var(--y);margin-top:10px"></div>
+   </div>
+   <div><div class="pickh">Choose your mixes</div><div class="picks" id="picks"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="range" style="padding-top:0">
+ <div class="wrap reveal"><img src="../assets/pack/upma-range.webp" alt="The Sai Benaka's range: Pongal, Kesari, Upma, Rava Idli and Dosa mixes"></div>
+</section>
+
+<section id="how" style="padding-top:20px">
+ <div class="wrap">
+  <div class="sh reveal"><div><span class="eyebrow">How it works</span><h2>Three steps to a hot breakfast</h2></div><p>No grinding, no soaking, no early alarm. Every box has the full method on the back.</p></div>
+  <div class="how reveal">
+   <div><b>01</b><h3>Boil</h3><p>Bring water to the boil with a pinch of salt.</p></div>
+   <div><b>02</b><h3>Stir in the mix</h3><p>Add the mix slowly and keep stirring so it stays smooth.</p></div>
+   <div><b>03</b><h3>Cover and serve</h3><p>Cook for a few minutes, then serve hot with chutney.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="tips reveal">
+   <div class="who"><img id="tipImg" src="../assets/mascot/wink.webp" alt="Benny"></div>
+   <div>
+    <span class="eyebrow">Benny's tip</span>
+    <h2>A little secret from the home cook</h2>
+    <p class="tipq" id="tipQ"></p>
+    <p class="tipf" id="tipF"></p>
+    <div class="tipnav"><button id="tipP" aria-label="Previous tip">←</button><button id="tipN" aria-label="Next tip">→</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="story" style="padding-top:0">
+ <div class="wrap story reveal">
+  <div class="mark"><img src="../assets/logo/12_icon_reversed_ongreen.svg" alt="Sai Benaka's sun and bowl icon"></div>
+  <div>
+   <span class="eyebrow">Our story</span>
+   <h2>The sun rises. The bowl smiles.</h2>
+   <p>Sai Benaka's began with one Upma Mix and a simple idea: the morning breakfast at home should be easy to make, even on the busiest days.</p>
+   <p>Our mark is a sun rising over a smiling bowl. It is the start of the day, a warm breakfast, and the happy feeling it leaves behind.</p>
+   <ul><li><i>1</i><div><b>Homestyle recipes</b><br><span style="color:var(--mu)">Familiar South Indian flavours, the way they are made at home.</span></div></li>
+   <li><i>2</i><div><b>Ready in minutes</b><br><span style="color:var(--mu)">From 5 minutes for upma to 20 for rava idli.</span></div></li>
+   <li><i>3</i><div><b>Made for sharing</b><br><span style="color:var(--mu)">Every 200 g box serves four.</span></div></li></ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div><img src="../assets/logo/06_primary_stacked_white_ongreen.svg" alt="Sai Benaka's"><p style="font-size:14px;max-width:300px">Homestyle South Indian breakfast mixes. Concept brand and store designed by Praveen M.</p></div>
+   <div><h4>Shop</h4><ul><li>Upma Mix</li><li>Rava Idli Mix</li><li>Dosa Mix</li><li>Pongal Mix</li><li>Kesari Mix</li></ul></div>
+   <div><h4>Help</h4><ul><li>Delivery</li><li>Returns</li><li>FAQs</li><li>Contact</li></ul></div>
+   <div><h4>Follow</h4><ul><li>@saibenakas</li><li>saibenakas.com</li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 Sai Benaka's concept. Recipes, claims and nutrition shown are for design purposes only.</span><span>Designed by <a href="../../../">Praveen M</a></span></div>
+ </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+ <div class="dh"><h3>Your cart</h3><button class="x" id="dClose" aria-label="Close cart">✕</button></div>
+ <div class="free" id="free"></div>
+ <div class="items" id="items"></div>
+ <div class="df"><div class="sum"><span>Subtotal</span><span id="sub">₹0</span></div><div class="sum"><span>Delivery</span><span id="del">₹0</span></div><div class="sum t"><span>Total</span><span id="tot">₹0</span></div><button class="btn pri" id="checkout">Checkout →</button></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var P=[
+ {id:'upma',name:'Upma Mix',ds:'Homestyle Rava Upma',time:5,type:'savoury',c:'#F0A103',price:99,
+  intro:'Our mornings begin with the crackle of mustard seeds and the aroma of curry leaves. This mix brings that familiar upma to your kitchen.',
+  steps:['Boil 2 cups of water with a pinch of salt.','Add 1 cup (about 100 g) of Upma Mix and stir well.','Cover and cook for 3–5 minutes. Serve hot.'],
+  tip:'Add onion, tomato and peas for a heartier bowl.',ingr:'Semolina (wheat rava), edible vegetable oil, urad dal, chana dal, cashew, mustard seeds, green chilli, curry leaves, ginger, salt.'},
+ {id:'rava-idli',name:'Rava Idli Mix',ds:'Homestyle Rava Idli',time:20,type:'savoury',c:'#239598',price:109,
+  intro:'Soft, fluffy rava idlis with cashews and curry leaves, without soaking or grinding.',
+  steps:['Mix with curd and a little water.','Rest the batter and grease the idli moulds.','Fill the moulds and steam until cooked.'],
+  tip:'Serve with coconut chutney and hot sambar.',ingr:'Wheat semolina, lentils, cashews, mustard seeds, curry leaves.'},
+ {id:'dosa',name:'Dosa Mix',ds:'Crisp South Indian Dosa',time:10,type:'savoury',c:'#ED5824',price:99,
+  intro:'Golden, crisp dosas from a smooth batter you whisk in a minute.',
+  steps:['Add water and whisk to a smooth batter.','Spread thinly on a hot, greased tawa.','Drizzle oil and cook until golden and crisp.'],
+  tip:'Use the back of a ladle to spread thin circles.',ingr:'Rice flour, urad dal flour, fenugreek, salt.'},
+ {id:'pongal',name:'Pongal Mix',ds:'Homestyle Ven Pongal',time:10,type:'savoury',c:'#C99225',price:109,
+  intro:'Creamy ven pongal with pepper, cumin and cashews: comfort in a bowl.',
+  steps:['Bring water to a boil in a heavy pan.','Stir in the mix and reduce the heat.','Cook until soft and creamy. Serve hot.'],
+  tip:'Finish with ghee and a few toasted cashews.',ingr:'Rice, moong dal, cashews, pepper, cumin, curry leaves.'},
+ {id:'kesari',name:'Kesari Mix',ds:'Sweet Rava Kesari',time:10,type:'sweet',c:'#EA8113',price:119,
+  intro:'A glossy, golden rava kesari for festivals, guests or a sweet Sunday.',
+  steps:['Bring water to a boil in a deep pan.','Add the mix slowly, stirring continuously.','Cook until thick and glossy. Serve warm.'],
+  tip:'Top each bowl with toasted cashews and raisins.',ingr:'Wheat semolina, sugar, cashews, raisins, cardamom.'}
+];
+var A='../assets/', MASC=['happy','laughing','yummy','wink','surprised','love-it','thinking','proud','sleepy','oops'];
+function $(s){return document.querySelector(s)}
+function rs(n){return '₹'+n.toLocaleString('en-IN')}
+function byId(id){return P.filter(function(p){return p.id===id})[0]}
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var cart=store.get('sb-cart',[]);
+// rays + marquee
+(function(){var r=$('#rays');for(var i=0;i<12;i++){var e=document.createElement('i');e.style.transform='rotate('+(i*30)+'deg) translateY(-46vmin)';e.style.transform='rotate('+(i*30)+'deg) translateY(-'+(r.offsetWidth*0.5)+'px)';r.appendChild(e)}
+ var t='<span>No grinding, no soaking</span><span>Ready in 5–20 minutes</span><span>100% vegetarian</span><span>Every box serves four</span><span>Homestyle South Indian recipes</span>';$('#track').innerHTML=t+t+t+t})();
+addEventListener('resize',function(){var r=$('#rays');[].forEach.call(r.children,function(e,i){e.style.transform='rotate('+(i*30)+'deg) translateY(-'+(r.offsetWidth*0.5)+'px)'})});
+var lines=['Namaskara! Breakfast is ready.','Upma in 5 minutes. Really!','Kesari for the sweet tooth.','No early alarm needed.'],li=0;
+setInterval(function(){li=(li+1)%lines.length;$('#bubble').textContent=lines[li]},3200);
+// grid
+function card(p){return '<article class="card" style="--fc:'+p.c+'" data-type="'+p.type+'" data-time="'+p.time+'">'+
+ '<div class="ph" data-open="'+p.id+'"><img src="'+A+'pack/'+p.id+'-card.webp" alt="'+p.name+' carton" loading="lazy"><span class="tag"><i></i>'+p.time+' min</span><span class="qv">Quick view</span></div>'+
+ '<div class="bd"><h3>'+p.name+'</h3><div class="ds">'+p.ds+'</div><div class="meta"><span>200 g</span><span>Serves 4</span><span>'+(p.type==='sweet'?'Sweet':'Savoury')+'</span></div>'+
+ '<div class="row"><div class="price">'+rs(p.price)+' <small>/ box</small></div><button class="add" data-add="'+p.id+'">Add +</button></div></div></article>'}
+$('#grid').innerHTML=P.map(card).join('');
+$('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(document.querySelectorAll('.chip'),function(c){c.classList.toggle('on',c===b)});var f=b.dataset.f;
+ [].forEach.call(document.querySelectorAll('#grid .card'),function(c){var show=f==='all'||(f==='quick'?+c.dataset.time<=10:c.dataset.type===f);c.style.display=show?'':'none'})});
+// cart
+function count(){return cart.reduce(function(a,i){return a+i.q},0)}
+function lineP(i){return i.box?i.price:byId(i.id).price*i.pack}
+function subtotal(){return cart.reduce(function(a,i){return a+lineP(i)*i.q},0)}
+function save(){store.set('sb-cart',cart);render()}
+function addItem(id,pack,q){pack=pack||1;q=q||1;var k=id+'|'+pack,f=cart.filter(function(i){return i.k===k})[0];if(f)f.q+=q;else cart.push({k:k,id:id,pack:pack,q:q});save();bump();toast(byId(id).name+(pack>1?' × '+pack:'')+' added to cart')}
+function bump(){var b=$('#cartBtn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function render(){$('#cartN').textContent=count();var s=subtotal(),del=s===0||s>=499?0:49;
+ $('#sub').textContent=rs(s);$('#del').textContent=del?rs(del):'Free';$('#tot').textContent=rs(s+del);
+ var left=499-s;$('#free').innerHTML=(s===0?'Add ₹499 of breakfast for free delivery.':left>0?'You are <b>'+rs(left)+'</b> away from free delivery.':'<b>Free delivery unlocked.</b> Benny is happy.')+'<div class="bar"><i style="width:'+Math.min(100,s/499*100)+'%"></i></div>';
+ if(!cart.length){$('#items').innerHTML='<div class="empty"><img src="'+A+'mascot/oops.webp" alt=""><p>Your cart is empty.<br>Benny is waiting to cook.</p></div>';$('#checkout').style.display='none'}
+ else{$('#checkout').style.display='';$('#items').innerHTML=cart.map(function(i,n){var name=i.box?'Breakfast box':byId(i.id).name+(i.pack>1?' × '+i.pack:''),img=i.box?A+'pack/'+i.box[0]+'-card.webp':A+'pack/'+i.id+'-card.webp',sub=i.box?i.box.map(function(b){return byId(b).name.replace(' Mix','')}).join(', '):(i.pack>1?'Pack of '+i.pack+' · 200 g each':'200 g');
+  return '<div class="it"><img src="'+img+'" alt=""><div><h4>'+name+'</h4><small>'+sub+'</small><div class="qty"><button data-q="-1" data-i="'+n+'" aria-label="Less">−</button><span>'+i.q+'</span><button data-q="1" data-i="'+n+'" aria-label="More">+</button></div></div><b>'+rs(lineP(i)*i.q)+'</b></div>'}).join('')}}
+$('#items').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;var i=cart[+b.dataset.i];i.q+=+b.dataset.q;if(i.q<1)cart.splice(+b.dataset.i,1);save()});
+function openD(){$('#drawer').classList.add('on');$('#scrim').classList.add('on')}
+function closeAll(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#modal').classList.remove('on');document.body.style.overflow=''}
+$('#cartBtn').onclick=openD;$('#dClose').onclick=closeAll;$('#scrim').onclick=closeAll;
+addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+document.addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){addItem(a.dataset.add);a.textContent='Added ✓';a.classList.add('done');setTimeout(function(){a.textContent='Add +';a.classList.remove('done')},1400)}
+ var o=e.target.closest('[data-open]');if(o)quick(o.dataset.open)});
+function toast(t){var el=$('#toast');el.innerHTML='<span>☀</span>'+t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2200)}
+// quick view
+function quick(id){var p=byId(id),pack=1,imgs=['front','morning','flatlay','pair'];
+ $('#mbox').innerHTML='<button class="x" data-close aria-label="Close">✕</button><div class="pd"><div class="gal"><img class="main" id="gm" src="'+A+'pack/'+p.id+'-front.webp" alt="'+p.name+'"><div class="thumbs">'+imgs.map(function(k,i){return '<img src="'+A+'pack/'+p.id+'-'+k+'.webp" data-k="'+k+'" class="'+(i?'':'on')+'" alt="">'}).join('')+'</div></div>'+
+ '<div class="info"><span class="eyebrow" style="color:'+p.c+'">'+p.time+' min · '+(p.type==='sweet'?'Sweet':'Savoury')+'</span><h2>'+p.name+'</h2><p class="ds">'+p.intro+'</p><div class="price" id="mp">'+rs(p.price)+'</div>'+
+ '<div class="packs"><button class="on" data-pk="1">1 box · 200 g</button><button data-pk="3">Pack of 3</button></div>'+
+ '<div class="buy"><button class="btn pri" id="madd">Add to cart</button></div>'+
+ '<h4 style="margin-top:28px;font-size:20px">How to prepare</h4><ol class="steps">'+p.steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
+ '<div class="tipbox"><img src="'+A+'mascot/yummy.webp" alt=""><div><b>Benny\'s tip</b><br>'+p.tip+'</div></div><p class="ingr"><b>Example ingredients:</b> '+p.ingr+'</p></div></div>';
+ $('#modal').classList.add('on');$('#scrim').classList.add('on');document.body.style.overflow='hidden';
+ $('#mbox').querySelector('.thumbs').onclick=function(e){var t=e.target.closest('img');if(!t)return;$('#gm').src=t.src;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===t)})};
+ $('#mbox').querySelector('.packs').onclick=function(e){var b=e.target.closest('button');if(!b)return;pack=+b.dataset.pk;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});$('#mp').innerHTML=rs(p.price*pack)+(pack>1?' <small style="font-size:13px;color:var(--mu)">3 × '+rs(p.price)+'</small>':'')};
+ $('#madd').onclick=function(){addItem(p.id,pack);closeAll();openD()}}
+$('#modal').addEventListener('click',function(e){if(e.target===this||e.target.closest('[data-close]'))closeAll()});
+// box builder
+var box=[];
+$('#picks').innerHTML=P.map(function(p){return '<button class="pick" data-pick="'+p.id+'"><img src="'+A+'pack/'+p.id+'-card.webp" alt="">'+p.name.replace(' Mix','')+'</button>'}).join('')+'<div class="pickb"><img src="'+A+'mascot/love-it.webp" alt=""></div>';
+function rbox(){var h='';for(var i=0;i<3;i++){h+=box[i]?'<div class="slot"><img src="'+A+'pack/'+box[i]+'-card.webp" alt=""><button data-rm="'+i+'" aria-label="Remove">×</button></div>':'<div class="slot">Mix '+(i+1)+'</div>'}$('#slots').innerHTML=h;
+ var full=box.reduce(function(a,b){return a+byId(b).price},0),disc=Math.round(full*0.9);$('#boxP').innerHTML=box.length===3?rs(disc)+'<s>'+rs(full)+'</s>':rs(full)}
+$('#picks').onclick=function(e){var b=e.target.closest('[data-pick]');if(!b)return;$('#boxErr').textContent='';if(box.length>=3){$('#boxErr').textContent='Your box is full. Remove a mix to swap it.';return}box.push(b.dataset.pick);rbox()};
+$('#slots').onclick=function(e){var b=e.target.closest('[data-rm]');if(!b)return;box.splice(+b.dataset.rm,1);rbox()};
+$('#boxAdd').onclick=function(){if(box.length<3){$('#boxErr').textContent='Pick '+(3-box.length)+' more mix'+(3-box.length>1?'es':'')+' to fill your box.';return}
+ var full=box.reduce(function(a,b){return a+byId(b).price},0);cart.push({k:'box'+Date.now(),box:box.slice(),price:Math.round(full*0.9),q:1});save();bump();toast('Breakfast box added to cart');box=[];rbox();openD()};
+rbox();
+// tips
+var ti=0,tm=['wink','yummy','thinking','proud','laughing'];
+function rtip(){var p=P[ti];$('#tipQ').textContent='“'+p.tip+'”';$('#tipF').textContent='For the '+p.name;var im=$('#tipImg');im.style.opacity=0;setTimeout(function(){im.src=A+'mascot/'+tm[ti]+'.webp';im.style.opacity=1},200)}
+$('#tipN').onclick=function(){ti=(ti+1)%P.length;rtip()};$('#tipP').onclick=function(){ti=(ti+P.length-1)%P.length;rtip()};rtip();
+// checkout
+$('#checkout').onclick=function(){if(!cart.length)return;$('#drawer').classList.remove('on');var s=subtotal(),del=s>=499?0:49;
+ $('#mbox').innerHTML='<button class="x" data-close aria-label="Close">✕</button><div class="co"><div><span class="eyebrow">Checkout · concept demo</span><h2>Where should Benny deliver?</h2><p style="color:var(--mu);font-size:14px">This is a design demo. Nothing you type is sent or saved.</p>'+
+ '<form id="cf" novalidate><label>Full name<input name="n" autocomplete="off" placeholder="Priya Sharma"></label><div class="two"><label>Mobile number<input name="p" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="98765 43210"></label><label>Pincode<input name="z" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="560001"></label></div>'+
+ '<label>Address<textarea name="a" rows="2" autocomplete="off" placeholder="House no, street, area, city"></textarea></label><div><div style="font-size:13px;font-weight:600;margin-bottom:6px">Payment</div><div class="pay"><label><input type="radio" name="m" checked> UPI</label><label><input type="radio" name="m"> Card</label><label><input type="radio" name="m"> Cash on delivery</label></div></div>'+
+ '<div class="err" id="cerr"></div><button class="btn pri" type="submit" style="justify-content:center">Place order · '+rs(s+del)+'</button></form></div>'+
+ '<div class="osum"><h3 style="font-size:22px;margin-bottom:8px">Order summary</h3>'+cart.map(function(i){return '<div class="it"><img src="'+A+'pack/'+(i.box?i.box[0]:i.id)+'-card.webp" alt=""><div><b style="font-size:14px">'+(i.box?'Breakfast box':byId(i.id).name+(i.pack>1?' × '+i.pack:''))+'</b><br><small>Qty '+i.q+'</small></div><b>'+rs(lineP(i)*i.q)+'</b></div>'}).join('')+
+ '<div class="sum" style="margin-top:14px"><span>Delivery</span><span>'+(del?rs(del):'Free')+'</span></div><div class="sum t"><span>Total</span><span>'+rs(s+del)+'</span></div></div></div>';
+ $('#modal').classList.add('on');$('#scrim').classList.add('on');document.body.style.overflow='hidden';
+ var f=$('#cf');f.oninput=function(){$('#cerr').textContent=''};
+ f.onsubmit=function(e){e.preventDefault();var n=f.n.value.trim(),p=f.p.value.replace(/\D/g,''),z=f.z.value.replace(/\D/g,''),a=f.a.value.trim();
+  var err=!n?'Enter your name.':p.length!==10?'Enter a 10-digit mobile number.':z.length!==6?'Enter a 6-digit pincode.':!a?'Enter your address.':'';
+  if(err){$('#cerr').textContent=err;return}
+  cart=[];save();$('#mbox').innerHTML='<button class="x" data-close aria-label="Close">✕</button><div class="done"><img src="'+A+'mascot/love-it.webp" alt=""><h2>Breakfast is on its way!</h2><p style="color:var(--mu);max-width:420px;margin:0 auto 24px">Thank you, '+n.split(' ')[0].replace(/[<>&"]/g,'')+'. In a real store your order would be confirmed here. This concept demo does not place real orders.</p><button class="btn pri" data-close>Back to the shop</button></div>'}};
+// reveal
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+[].forEach.call(document.querySelectorAll('.reveal'),function(el){io?io.observe(el):el.classList.add('in')});
+render();
+</script>
+</body>
+</html>
