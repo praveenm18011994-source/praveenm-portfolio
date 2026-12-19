@@ -448,6 +448,50 @@ html.no-gsap .monologue .w{opacity:1}
   .arena .neon{top:70px;right:50%;transform:translateX(50%) rotate(-4deg)}
   .beanbag{display:none}
 }
+/* ---- videos & motion ---- */
+#motion{padding:150px 6vw 130px;border-top:1px solid var(--line)}
+.m-stats{display:flex;gap:42px;flex-wrap:wrap;margin-top:34px}
+.m-stats div{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.m-stats b{display:block;font-family:var(--slab);font-size:40px;letter-spacing:0;color:var(--cream);line-height:1;margin-bottom:6px}
+.m-shelf{margin-top:70px}
+.m-sh{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px;color:var(--accent);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.m-sh span{color:var(--dim)}
+.m-arrows{display:flex;gap:10px}
+.m-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--cream);font-size:18px;cursor:pointer;transition:background .25s,color .25s}
+.m-arrows button:hover{background:var(--accent);color:#1b100a;border-color:var(--accent)}
+.m-films{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+.m-films .mcard:nth-child(1){grid-column:span 4;grid-row:span 2}
+.m-films .mcard:nth-child(2),.m-films .mcard:nth-child(3){grid-column:span 2}
+.m-films .mcard:nth-child(4),.m-films .mcard:nth-child(5){grid-column:span 3}
+.m-reels{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(210px,19vw,270px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.m-reels .mcard{scroll-snap-align:start}
+.mcard{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#24150c;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;width:100%}
+.mcard .mv{position:relative;flex:1;min-height:0;aspect-ratio:16/9;background:#120a06;overflow:hidden}
+.m-films .mcard:nth-child(1) .mv{aspect-ratio:auto;min-height:340px}
+.m-reels .mcard .mv{aspect-ratio:9/16}
+.mcard .mv img,.mcard .mv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.mcard .mv video{opacity:0}
+.mcard.playing .mv video{opacity:1}
+.mcard:hover .mv img{transform:scale(1.04)}
+.mcard .mv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,8,4,.6));pointer-events:none}
+.mcard .dur,.mcard .mtag{position:absolute;z-index:2;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(15,8,4,.66);color:var(--cream);backdrop-filter:blur(6px)}
+.mcard .dur{right:12px;bottom:12px}
+.mcard .mtag{left:12px;top:12px}
+.mcard .mplay{position:absolute;z-index:2;left:12px;bottom:12px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#1b100a;display:grid;place-items:center;font-size:15px;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.mcard.playing .mplay{transform:scale(.7);opacity:0}
+.mcard:hover .mplay{transform:scale(1.08)}
+.mcard .mm{padding:16px 18px 18px;border-top:1px solid var(--line)}
+.mcard h3{font-size:20px;line-height:1.15;color:#fff6ea}
+.m-films .mcard:nth-child(1) h3{font-size:28px}
+.mcard p{font-size:13.5px;color:var(--muted);margin-top:4px}
+.m-note{margin-top:26px;font-size:13px;color:var(--dim)}
+@media (max-width:900px){
+  .m-films{grid-template-columns:1fr}
+  .m-films .mcard:nth-child(n){grid-column:auto;grid-row:auto}
+  .m-films .mcard:nth-child(1) .mv{aspect-ratio:16/9;min-height:0}
+  .m-reels{grid-auto-columns:62vw}
+  .m-stats{gap:26px}.m-stats b{font-size:30px}
+}
 @media (prefers-reduced-motion:reduce){.grain,.ring3d,.roll{animation:none}#intro{display:none}}
 </style>
 </head>
@@ -468,6 +512,7 @@ html.no-gsap .monologue .w{opacity:1}
     <li><a href="#story" data-say="My story.">Story</a></li>
     <li><a href="#scenes" data-say="The good stuff!">Scenes</a></li>
     <li><a href="#projects" data-say="Grab popcorn!">Projects</a></li>
+    <li><a href="#motion" data-say="Roll the tape!">Motion</a></li>
     <li><a href="#chapters" data-say="10+ years.">Chapters</a></li>
     <li><a href="#offset" data-say="Wanna play?">Off-set</a></li>
     <li><a href="#wrap" data-say="Let's talk!">Contact</a></li>
@@ -605,10 +650,27 @@ html.no-gsap .monologue .w{opacity:1}
   <div class="director" id="director"><div class="dsay" id="dsay">Pick a film!</div><img id="dimg" src="img/s_present.webp" alt=""></div>
 </section>
 
+<!-- ================= VIDEOS & MOTION ================= -->
+<section id="motion" data-scene="05">
+  <div class="proj-head">
+    <div><div class="eyebrow mono">Scene 05 · The cutting room</div><h2 class="reveal">Videos &amp;<br>motion graphics.</h2></div>
+    <p class="hand" style="max-width:320px">Brand films, AI video ads and reels. Hover to preview, click to watch with sound ↓</p>
+  </div>
+  <div class="m-stats reveal"><div><b>8 yrs</b>in After Effects</div><div><b>13</b>films &amp; reels</div><div><b>5</b>tools: AE, Premiere, Flow, Runway, Higgsfield</div></div>
+  <div class="m-shelf">
+    <div class="m-sh mono"><div>Brand films &amp; AI video ads <span id="mFilmN"></span></div></div>
+    <div class="m-films" id="mFilms"></div>
+  </div>
+  <div class="m-shelf">
+    <div class="m-sh mono"><div>Reels · 9:16 <span id="mReelN"></span></div><div class="m-arrows"><button type="button" id="mPrev" aria-label="Scroll reels left">←</button><button type="button" id="mNext" aria-label="Scroll reels right">→</button></div></div>
+    <div class="m-reels" id="mReels"></div>
+  </div>
+</section>
+
 <!-- ================= CHAPTERS ================= -->
-<section id="chapters" data-scene="05">
+<section id="chapters" data-scene="06">
   <div>
-    <div class="eyebrow mono">Scene 05 · Chapters</div>
+    <div class="eyebrow mono">Scene 06 · Chapters</div>
     <h2 class="reveal">Every role,<br>a new chapter.</h2>
     <div class="reel">
       <div class="chap reveal" data-pose="s_present" data-cap="Senior Graphic Designer at Ampcus Cyber"><span class="fill"></span><span class="yr">Oct 2025 — Oct 2026</span><div><h3>Ampcus Cyber Pvt Ltd</h3><p>Senior Graphic Designer</p></div></div>
@@ -627,8 +689,8 @@ html.no-gsap .monologue .w{opacity:1}
 </section>
 
 <!-- ================= OFF SET ================= -->
-<section id="offset" data-scene="06">
-  <div class="eyebrow mono" style="justify-content:center">Scene 06 · Off-set</div>
+<section id="offset" data-scene="07">
+  <div class="eyebrow mono" style="justify-content:center">Scene 07 · Off-set</div>
   <h2 class="reveal">Even directors<br>take a break.</h2>
   <p class="reveal" style="max-width:520px;margin:18px auto 0">Help me catch ideas before they float away. Catch 8 lightbulbs in 20 seconds.</p>
   <div class="arena" id="arena">
@@ -692,7 +754,7 @@ html.no-gsap .monologue .w{opacity:1}
 </section>
 
 <!-- ================= WRAP ================= -->
-<section id="wrap" data-scene="07">
+<section id="wrap" data-scene="08">
   <div class="eyebrow mono" style="justify-content:center">Final scene · That's a wrap</div>
   <h2 class="reveal">Let's make your<br>story <span style="color:var(--accent)">next.</span></h2>
   <p class="reveal" style="max-width:540px;margin:18px auto 0">Open to Senior Graphic Designer and Brand / Creative Designer roles in Bangalore or remote. Freelance projects welcome too.</p>
@@ -996,6 +1058,43 @@ html.no-gsap .monologue .w{opacity:1}
   addEventListener('keydown', function(e){ if (e.key === 'Escape' && pp.classList.contains('open') && !lb.classList.contains('open') && !zv.classList.contains('open')) closeGroup(); });
   function openPiece(pos){ var n = curList.length; curPos = (pos + n) % n; openP(IDX[curList[curPos]]); }
   function stepP(d){ if (curList) openPiece(curPos + d); else openP(curP + d); }
+
+  // ---- videos & motion ----
+  var MFILMS = [['p27','Bitekind','Brand film · motion graphics','img/motion/bitekind-film.webp','0:21','Motion'],
+    ['p1','The Green Bean Coffee Co.','AI video ad','img/motion/greenbean-ad.webp','0:15','AI ad'],
+    ['p2','Scoop Haven Ice Cream','AI video ad, made with Gemini','img/motion/scoophaven-ad.webp','0:10','AI ad'],
+    ['p20','Slim Scoop','Brand film','img/motion/slimscoop-film.webp','0:19','Brand film'],
+    ['p4','Ampcus Cyber','AI explainer videos, made with Google Flow','img/covers/p4.webp','Playlist','Explainers']];
+  var MREELS = [['p42','Portfolio Reel','Let\'s tell your story','0:40'],['p41','Work Montage','Every brand has a story','0:30'],['p40','Did AI Make This Ad?','Process reel','0:18'],
+    ['p36','The Green Bean Coffee Co.','Logo reveal','0:16'],['p35','Bitekind','Logo teaser','0:10'],['p37','Clip & Clean','A brand in 10 seconds','0:15'],
+    ['p38','Slim Scoop','Website reel','0:22'],['p39','Slim Scoop','Store walkthrough','0:35']];
+  var MALL = MFILMS.map(function(m){ return m[0]; }).concat(MREELS.map(function(m){ return m[0]; }));
+  function mcard(id, t, sub, poster, dur, tag){
+    var p = PROJECTS[IDX[id]]; if (!p) return '';
+    var v = p.video ? ' data-v="' + W(p.video) + '"' : '';
+    return '<button class="mcard" data-mid="' + id + '" data-cur="PLAY"' + v + '><div class="mv"><img loading="lazy" src="' + W(poster) + '" alt="' + esc(t + ', ' + sub) + '">' +
+      (tag ? '<span class="mtag">' + esc(tag) + '</span>' : '') + '<span class="mplay">▶</span><span class="dur">' + esc(dur) + '</span></div>' +
+      '<div class="mm"><h3>' + esc(t) + '</h3><p>' + esc(sub) + '</p></div></button>';
+  }
+  var mF = $('#mFilms'), mR = $('#mReels');
+  if (mF && mR){
+    mF.innerHTML = MFILMS.map(function(m){ return mcard(m[0], m[1], m[2], m[3], m[4], m[5]); }).join('');
+    mR.innerHTML = MREELS.map(function(m){ var p = PROJECTS[IDX[m[0]]]; return mcard(m[0], m[1], m[2], p ? (p.poster || p.cover) : '', m[3], ''); }).join('');
+    $('#mFilmN').textContent = '· ' + MFILMS.length; $('#mReelN').textContent = '· ' + MREELS.length;
+    $$('.mcard').forEach(function(c){
+      c.addEventListener('click', function(){ curList = MALL; openPiece(MALL.indexOf(c.dataset.mid)); });
+      if (touch || !c.dataset.v) return;
+      var vid = null;
+      c.addEventListener('mouseenter', function(){
+        if (!vid){ vid = document.createElement('video'); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto'; vid.src = c.dataset.v; c.querySelector('.mv').insertBefore(vid, c.querySelector('.mtag, .mplay')); }
+        var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); c.classList.add('playing');
+      });
+      c.addEventListener('mouseleave', function(){ if (vid){ vid.pause(); vid.currentTime = 0; } c.classList.remove('playing'); });
+    });
+    var step = function(d){ mR.scrollBy({ left: d * mR.clientWidth * .8, behavior: 'smooth' }); };
+    $('#mPrev').addEventListener('click', function(){ step(-1); }); $('#mNext').addEventListener('click', function(){ step(1); });
+    gsap.from($$('.mcard'), { y: 50, opacity: 0, duration: .8, stagger: .04, ease: 'power3.out', scrollTrigger: { trigger: '#motion', start: 'top 75%' } });
+  }
 
   // ---- lightbox ----
   var lb = $('#lb'), screen = $('#lbScreen'), strip2 = $('#lbStrip'), curP = 0, curF = 0, lastFocus;
