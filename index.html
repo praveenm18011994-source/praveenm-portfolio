@@ -203,6 +203,8 @@ section{position:relative}
 
 /* ===== SCREENING ROOM ===== */
 #projects{padding:150px 6vw 130px}
+.proj-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:34px}
+.proj-cta-n{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .proj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
 .filters button{padding:10px 16px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:.25s}
@@ -642,8 +644,9 @@ html.no-gsap .monologue .w{opacity:1}
 <!-- ================= PROJECTS ================= -->
 <section id="projects" data-scene="04">
   <div class="proj-head">
-    <div><div class="eyebrow mono">Scene 04 · The screening room</div><h2 class="reveal">Now showing:<br>selected work.</h2></div>
-    <p class="hand" style="max-width:300px">16 projects, every piece inside. Click a poster to open the project ↓</p>
+    <div><div class="eyebrow mono">Scene 04 · The screening room</div><h2 class="reveal">Now showing:<br>selected work.</h2>
+      <div class="proj-cta"><a href="#motion" class="btn solid mag" data-cur="PLAY">Watch videos &amp; motion <span class="arw">↓</span></a><span class="mono proj-cta-n">13 films &amp; reels</span></div></div>
+    <p class="hand" style="max-width:320px">Every brand here, from the first sketch to the final frame. Open a poster to see the whole story ↓</p>
   </div>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
@@ -817,7 +820,6 @@ html.no-gsap .monologue .w{opacity:1}
 <div class="zv" id="zv" role="dialog" aria-modal="true" aria-label="Image detail view"><span class="zb zt" id="zvT">Click to fit screen width · scroll or drag to explore</span><button class="zb zx" id="zvX" aria-label="Close detail view">✕ Close</button><button class="zb zp" id="zvP" aria-label="Previous">←</button><button class="zb zn" id="zvN" aria-label="Next">→</button><div class="in"><img id="zvI" alt=""></div></div>
 <div class="toast" id="toast">Email copied. Talk soon!</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script>
@@ -931,7 +933,6 @@ html.no-gsap .monologue .w{opacity:1}
     rigs.forEach(function(r){ r.ry(mx * 26); r.rx(-my * 8); });
     var hr = home.getBoundingClientRect();
     spot.style.setProperty('--sx', (e.clientX - hr.left) + 'px'); spot.style.setProperty('--sy', (e.clientY - hr.top) + 'px');
-    if (window.__dust){ window.__dust.mx = mx; window.__dust.my = my; }
   });
   gsap.to('#heroStage', { yPercent: 14, scale: .9, ease: 'none', scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hero-left', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true } });
@@ -1309,28 +1310,53 @@ html.no-gsap .monologue .w{opacity:1}
     });
   });
 
-  /* ---------- warm 3D bokeh (Three.js) ---------- */
+  /* ---------- interactive light grid: a warm mesh that bends around the cursor and ripples on click ---------- */
   try {
-    var cv = $('#dust'), r = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: false });
-    r.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); r.setSize(innerWidth, innerHeight);
-    var sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, .1, 100); cam.position.z = 10;
-    var N = innerWidth < 700 ? 220 : 520, P = new Float32Array(N * 3), S = new Float32Array(N);
-    for (var i = 0; i < N; i++){ P[i*3] = (Math.random() - .5) * 26; P[i*3+1] = (Math.random() - .5) * 18; P[i*3+2] = (Math.random() - .5) * 14; S[i] = Math.random(); }
-    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3));
-    var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d');
-    var gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,214,160,1)'); gr.addColorStop(.35, 'rgba(240,138,53,.45)'); gr.addColorStop(1, 'rgba(240,138,53,0)');
-    x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
-    var pts = new THREE.Points(g, new THREE.PointsMaterial({ size: .22, map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .5 }));
-    sc.add(pts);
-    var D = window.__dust = { mx: 0, my: 0 }, t0 = performance.now();
-    addEventListener('resize', function(){ cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); r.setSize(innerWidth, innerHeight); });
-    r.setAnimationLoop(function(){
-      var t = (performance.now() - t0) / 1000, a = g.attributes.position.array;
-      if (!reduced) for (var i = 0; i < N; i++){ a[i*3+1] += .004 + S[i] * .006; if (a[i*3+1] > 9) a[i*3+1] = -9; a[i*3] += Math.sin(t * .5 + S[i] * 6) * .003; }
-      g.attributes.position.needsUpdate = true;
-      pts.rotation.y += (D.mx * .25 - pts.rotation.y) * .04; pts.rotation.x += (D.my * .15 - pts.rotation.x) * .04;
-      r.render(sc, cam);
-    });
+    var gcv = $('#dust'), gctx = gcv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2), lgGW, lgGH, lggap, lgcols, lgrows, lgnodes = [];
+    var M = { x: -9999, y: -9999, tx: -9999, ty: -9999, on: false }, lgwaves = [], t0 = performance.now();
+    function lgbuild(){
+      lgGW = innerWidth; lgGH = innerHeight; gcv.width = lgGW * dpr; gcv.height = lgGH * dpr; gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lggap = lgGW < 700 ? 38 : 46; lgcols = Math.ceil(lgGW / lggap) + 2; lgrows = Math.ceil(lgGH / lggap) + 2; lgnodes = [];
+      for (var j = 0; j < lgrows; j++) for (var i = 0; i < lgcols; i++) lgnodes.push({ bx: (i - 1) * lggap, by: (j - 1) * lggap, x: (i - 1) * lggap, y: (j - 1) * lggap, vx: 0, vy: 0 });
+    }
+    lgbuild(); addEventListener('resize', lgbuild);
+    addEventListener('pointermove', function(e){ M.tx = e.clientX; M.ty = e.clientY; M.on = true; });
+    document.addEventListener('pointerleave', function(){ M.on = false; });
+    addEventListener('pointerdown', function(e){ lgwaves.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (lgwaves.length > 6) lgwaves.shift(); });
+    window.__dust = M;
+    function lgtick(now){
+      var t = (now - t0) / 1000;
+      if (!M.on && !reduced){ M.tx = lgGW * (.5 + .32 * Math.sin(t * .23)); M.ty = lgGH * (.5 + .28 * Math.sin(t * .31 + 1)); }
+      if (M.x < -999){ M.x = M.tx; M.y = M.ty; }
+      M.x += (M.tx - M.x) * .12; M.y += (M.ty - M.y) * .12;
+      var R = Math.min(260, lgGW * .28);
+      for (var k = 0; k < lgnodes.length; k++){
+        var n = lgnodes[k], fx = (n.bx - n.x) * .06, fy = (n.by - n.y) * .06, dx = n.x - M.x, dy = n.y - M.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < R && d > .1){ var f = (1 - d / R); f = f * f * 3.2; fx += dx / d * f; fy += dy / d * f; }
+        for (var w = 0; w < lgwaves.length; w++){
+          var wv = lgwaves[w], age = (now - wv.t) / 1000, rr = age * 520, ex = n.bx - wv.x, ey = n.by - wv.y, ed = Math.sqrt(ex * ex + ey * ey), band = ed - rr;
+          if (age < 2.2 && Math.abs(band) < 60 && ed > .1){ var p = Math.cos(band / 60 * Math.PI / 2) * (1 - age / 2.2) * 2.4; fx += ex / ed * p; fy += ey / ed * p; }
+        }
+        if (reduced){ fx *= .2; fy *= .2; }
+        n.vx = (n.vx + fx) * .82; n.vy = (n.vy + fy) * .82; n.x += n.vx; n.y += n.vy;
+      }
+      lgwaves = lgwaves.filter(function(wv){ return now - wv.t < 2200; });
+      gctx.clearRect(0, 0, lgGW, lgGH);
+      var glow = gctx.createRadialGradient(M.x, M.y, 0, M.x, M.y, R * 1.5);
+      glow.addColorStop(0, 'rgba(240,138,53,.10)'); glow.addColorStop(1, 'rgba(240,138,53,0)');
+      gctx.fillStyle = glow; gctx.fillRect(0, 0, lgGW, lgGH);
+      gctx.lineWidth = 1;
+      for (var j = 0; j < lgrows; j++) for (var i = 0; i < lgcols; i++){
+        var a = lgnodes[j * lgcols + i], ad = Math.hypot(a.x - M.x, a.y - M.y), al = .045 + Math.max(0, 1 - ad / (R * 1.4)) * .32;
+        gctx.strokeStyle = 'rgba(244,190,130,' + al.toFixed(3) + ')';
+        gctx.beginPath();
+        if (i < lgcols - 1){ var b2 = lgnodes[j * lgcols + i + 1]; gctx.moveTo(a.x, a.y); gctx.lineTo(b2.x, b2.y); }
+        if (j < lgrows - 1){ var c2 = lgnodes[(j + 1) * lgcols + i]; gctx.moveTo(a.x, a.y); gctx.lineTo(c2.x, c2.y); }
+        gctx.stroke();
+      }
+      requestAnimationFrame(lgtick);
+    }
+    requestAnimationFrame(lgtick);
   } catch (e) { $('#dust').style.display = 'none'; }
 
   addEventListener('load', function(){ ScrollTrigger.refresh(); });
